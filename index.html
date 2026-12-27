@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#24357f">
+  <meta name="description" content="Scan a Pharma Swede pack to see its product details, expiry date and batch.">
+  <title>Pack scanner | Pharma Swede</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324357f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23ffc914' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="data/products.js" defer></script>
+  <script src="assets/animals.js" defer></script>
+  <script src="gs1.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <a href="#" class="logo"><img src="assets/logo.webp" width="560" height="95" alt="Pharma Swede Egypt"></a>
+    <button type="button" class="lang" id="lang"></button>
+  </header>
+
+  <main>
+    <div id="home">
+      <h1 data-t="title"></h1>
+
+      <section class="finder" id="finder" data-state="idle">
+        <svg class="swoosh" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 300C100 242 220 218 400 214V236C240 240 140 262 62 300Z"/>
+        </svg>
+        <video id="video" playsinline muted></video>
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <svg class="sample" viewBox="0 0 300 96" role="img" aria-labelledby="sample-title">
+          <title id="sample-title" data-t="sample"></title>
+          <rect width="300" height="96" rx="8" fill="#fff"/>
+          <rect x="11" y="11" width="74" height="74" rx="8" fill="none" stroke="#ffc914" stroke-width="6"/>
+          <path transform="translate(20 20) scale(2.800)" d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM0 1h1v1h-1zM2 1h3v1h-3zM8 1h2v1h-2zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h2v1h-2zM0 2h2v1h-2zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM0 3h2v1h-2zM3 3h1v1h-1zM5 3h3v1h-3zM10 3h2v1h-2zM14 3h1v1h-1zM16 3h4v1h-4zM0 4h3v1h-3zM6 4h2v1h-2zM10 4h1v1h-1zM12 4h2v1h-2zM15 4h1v1h-1zM17 4h2v1h-2zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h2v1h-2zM10 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM0 6h5v1h-5zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h2v1h-2zM17 6h2v1h-2zM0 7h1v1h-1zM3 7h1v1h-1zM6 7h8v1h-8zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h3v1h-3zM9 8h1v1h-1zM12 8h2v1h-2zM17 8h2v1h-2zM0 9h2v1h-2zM3 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h6v1h-6zM0 10h1v1h-1zM4 10h1v1h-1zM6 10h6v1h-6zM13 10h3v1h-3zM18 10h1v1h-1zM0 11h1v1h-1zM2 11h2v1h-2zM8 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM18 11h2v1h-2zM0 12h3v1h-3zM5 12h1v1h-1zM10 12h2v1h-2zM16 12h1v1h-1zM0 13h2v1h-2zM5 13h3v1h-3zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h2v1h-2zM0 14h2v1h-2zM4 14h1v1h-1zM6 14h3v1h-3zM10 14h1v1h-1zM12 14h2v1h-2zM16 14h3v1h-3zM0 15h2v1h-2zM3 15h2v1h-2zM7 15h2v1h-2zM10 15h3v1h-3zM14 15h2v1h-2zM17 15h1v1h-1zM19 15h1v1h-1zM0 16h2v1h-2zM5 16h3v1h-3zM9 16h1v1h-1zM13 16h2v1h-2zM18 16h1v1h-1zM0 17h2v1h-2zM3 17h5v1h-5zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM18 18h1v1h-1zM0 19h20v1h-20z"/>
+          <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16"><text x="98" y="33" textLength="190">GTIN:1234567890128</text><text x="98" y="55">2026/01/2030</text><text x="98" y="77">Batch No:123456</text></g>
+        </svg>
+        <p class="sample-note" data-t="sampleNote"></p>
+        <button type="button" class="scan" id="scan"><span data-t="scan"></span></button>
+        <div class="live">
+          <button type="button" id="torch" hidden data-t="light"></button>
+          <button type="button" id="stop" data-t="stop"></button>
+        </div>
+      </section>
+      <p class="hint" id="hint" role="status"></p>
+      <label class="photo"><input type="file" id="photo" accept="image/*" capture="environment"><span data-t="photo"></span></label>
+
+      <form id="form" role="search">
+        <label for="q" data-t="searchLabel"></label>
+        <div class="field">
+          <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" dir="auto">
+          <button type="submit" data-t="find"></button>
+        </div>
+      </form>
+      <p class="error" id="error" role="alert"></p>
+      <ul class="matches" id="matches"></ul>
+    </div>
+
+    <div id="result" tabindex="-1" hidden></div>
+  </main>
+
+  <footer><p data-t="disclaimer"></p><a href="https://pharmaswede.com/">pharmaswede.com</a></footer>
+  <noscript>This page needs JavaScript to read codes.</noscript>
+</body>
+</html>
